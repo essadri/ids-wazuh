@@ -1,0 +1,11 @@
+# Ping simple
+alert icmp any any -> $HOME_NET any (msg:"Ping ICMP Simple Détecté"; itype:8; dsize:<200; threshold:type limit, track by_src, count 1, seconds 300; sid:1000001; priority:3; rev:3;)
+
+# Tunnel ICMP
+alert icmp any any -> $HOME_NET any (msg:"Tunnel de Données Caché dans Paquet ICMP Volumineux Détecté"; itype:8; dsize:>800; threshold:type threshold, track by_src, count 3, seconds 10; sid:1000003; priority:1; rev:3;)
+
+# Traceroute
+alert icmp any any -> $HOME_NET any (msg:"Cartographie de Chemin Réseau Traceroute Détectée"; itype:11; icode:0; threshold:type limit, track by_src, count 1, seconds 60; sid:1000004; priority:3; rev:3;)
+
+# Flood ICMP
+alert icmp any any -> $HOME_NET any (msg:"Attaque par Flood ICMP de Déni de Service Détectée"; itype:8; dsize:<800; threshold:type threshold, track by_src, count 30, seconds 15; sid:1000005; priority:1; rev:3;)

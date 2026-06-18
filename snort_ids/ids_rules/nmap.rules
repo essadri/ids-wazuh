@@ -1,0 +1,20 @@
+# SYN Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan SYN Nmap Detecte"; flags:S,12; flow:stateless; dsize:0; window:1024; threshold:type threshold, track by_src, count 6, seconds 6; sid:1000023; priority:3; rev:4;)
+
+# FIN Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan FIN Nmap Detecte"; flags:F,12; flow:stateless; window:1024; threshold:type threshold, track by_src, count 1, seconds 60; sid:1000024; priority:3; rev:5;)
+
+# NULL Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan NULL Nmap Detecte"; flags:0; flow:stateless; dsize:0; threshold:type threshold, track by_src, count 5, seconds 3; sid:1000025; priority:3; rev:4;)
+
+# XMAS Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan XMAS Nmap Detecte"; flags:FPU,12; flow:stateless; dsize:0; window:1024; threshold:type threshold, track by_src, count 3, seconds 5; sid:1000026; priority:3; rev:4;)
+
+# ACK Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan ACK Nmap Detecte"; flags:A,12; dsize:0; flow:stateless; window:1024; threshold:type threshold, track by_src, count 15, seconds 5; sid:1000027; priority:3; rev:4;)
+
+# UDP Scan
+alert udp any any -> $HOME_NET any (msg:"Scan UDP Nmap Detecte"; dsize:0; threshold:type threshold, track by_src, count 10, seconds 5; sid:1000028; priority:3; rev:3;)
+
+# Aggressive Scan
+alert tcp any any -> $HOME_NET any (msg:"Scan Agressif Nmap Detecte"; flags:S,12; flow:stateless; dsize:0; window:1024; threshold:type both, track by_src, count 50, seconds 3; sid:1000031; priority:2; rev:5;)

@@ -1,0 +1,11 @@
+# Connexion SMB
+alert tcp any any -> $HOME_NET 445 (msg:"Tentative de Connexion SMB Detectee"; flags:S,12; flow:stateless; dsize:0; window:!1024; threshold:type limit, track by_src, count 1, seconds 60; sid:1000014; priority:3; rev:5;)
+
+# Brute Force SMB
+alert tcp any any -> $HOME_NET 445 (msg:"Attaque Brute Force SMB Detectee"; flags:S,12; flow:stateless; dsize:0; threshold:type both, track by_src, count 10, seconds 60; sid:1000017; priority:1; rev:5;)
+
+# Transfert SMB
+alert tcp any any -> $HOME_NET 445 (msg:"Transfert de Donnees Actif sur Session SMB"; flags:PA,12; flow:to_server,established; dsize:>100; threshold:type limit, track by_src, count 1, seconds 60; sid:1000020; priority:3; rev:4;)
+
+# NetBIOS
+alert tcp any any -> $HOME_NET 139 (msg:"Tentative de Connexion NetBIOS SMB Detectee"; flags:S,12; flow:stateless; dsize:0; threshold:type limit, track by_src, count 1, seconds 60; sid:1000022; priority:2; rev:4;)

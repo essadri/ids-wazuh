@@ -1,0 +1,26 @@
+# Nessus
+alert tcp any any -> $HOME_NET 80 (msg:"Scanner Nessus Detecte via HTTP"; flow:to_server,established; content:"Nessus"; http_header; nocase; sid:1000032; priority:2; rev:4;)
+
+# OpenVAS
+alert tcp any any -> $HOME_NET 80 (msg:"Scanner OpenVAS Detecte via HTTP"; flow:to_server,established; content:"OpenVAS"; http_header; nocase; sid:1000033; priority:2; rev:4;)
+
+# Nikto
+alert tcp any any -> $HOME_NET 80 (msg:"Scanner Nikto Detecte via HTTP"; flow:to_server,established; content:"Nikto"; http_header; nocase; sid:1000038; priority:2; rev:4;)
+
+# Traversee repertoire
+alert tcp any any -> $HOME_NET 80 (msg:"Tentative Traversee de Repertoire Detectee"; flow:to_server,established; content:"../"; nocase; threshold:type threshold, track by_src, count 3, seconds 10; sid:1000035; priority:2; rev:4;)
+
+# SQL Injection
+alert tcp any any -> $HOME_NET 80 (msg:"Tentative Injection SQL Detectee"; flow:to_server,established; content:"union select"; http_uri; nocase; threshold:type threshold, track by_src, count 1, seconds 5; sid:1000036; priority:1; rev:4;)
+
+# XSS
+alert tcp any any -> $HOME_NET 80 (msg:"Tentative XSS Detectee"; flow:to_server,established; content:"<script>"; http_uri; nocase; threshold:type threshold, track by_src, count 3, seconds 10; sid:1000037; priority:1; rev:4;)
+
+# web.config
+alert tcp any any -> $HOME_NET 80 (msg:"Acces Fichier Sensible web.config Detecte"; flow:to_server,established; content:"web.config"; http_uri; nocase; threshold:type threshold, track by_src, count 3, seconds 30; sid:1000072; priority:2; rev:4;)
+
+# FTP Brute Force
+alert tcp any any -> $HOME_NET 21 (msg:"Brute Force FTP Detecte"; flags:S,12; flow:stateless; dsize:0; threshold:type threshold, track by_src, count 10, seconds 60; sid:1000061; priority:1; rev:5;)
+
+# SSH Brute Force
+alert tcp any any -> $HOME_NET 22 (msg:"Brute Force SSH Detecte"; threshold:type both, track by_src, count 40, seconds 10; sid:1000104; priority:1; rev:5;)

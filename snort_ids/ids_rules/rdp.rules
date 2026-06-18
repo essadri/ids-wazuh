@@ -1,0 +1,8 @@
+# Connexion RDP
+alert tcp any any -> $HOME_NET 3389 (msg:"Tentative de Connexion RDP Detectee"; flags:S,12; flow:stateless; dsize:0; window:!1024; threshold:type limit, track by_src, count 1, seconds 5; sid:1000006; priority:3; rev:5;)
+
+# Brute Force RDP
+alert tcp any any -> $HOME_NET 3389 (msg:"Attaque Brute Force RDP Detectee"; flags:S,12; flow:stateless; dsize:0; threshold:type both, track by_src, count 15, seconds 10; sid:1000009; priority:1; rev:5;)
+
+# Session RDP Active
+alert tcp $HOME_NET 3389 -> any any (msg:"Session RDP Active Detectee"; flags:PA,12; flow:to_client,established; dsize:>1000; threshold:type both, track by_src, count 15, seconds 30; sid:1000011; priority:3; rev:6;)

@@ -1,0 +1,28 @@
+# WAZUH
+pass tcp 192.168.1.1 1514 <> 192.168.1.131 any (sid:9000001;)
+pass tcp 192.168.1.1 1515 <> 192.168.1.131 any (sid:9000002;)
+
+# DNS
+pass udp $HOME_NET any -> 192.168.1.1 53 (sid:9000006;)
+pass udp 192.168.1.1 53 -> $HOME_NET any (sid:9000007;)
+
+# NETBIOS
+pass udp $HOME_NET any -> 192.168.1.255 137 (sid:9000008;)
+pass udp $HOME_NET any -> 192.168.1.255 138 (sid:9000009;)
+pass udp $HOME_NET any -> 255.255.255.255 137 (sid:9000010;)
+pass udp $HOME_NET any -> 255.255.255.255 138 (sid:9000011;)
+
+# MSSQL
+pass udp $HOME_NET any -> $HOME_NET 1434 (sid:9000016;)
+
+# LLMNR/mDNS
+pass udp $HOME_NET any -> 224.0.0.252 5355 (sid:9000017;)
+pass udp $HOME_NET any -> 224.0.0.251 5353 (sid:9000018;)
+
+# NTP
+pass udp $HOME_NET any -> any 123 (sid:9000019;)
+pass udp any 123 -> $HOME_NET any (sid:9000020;)
+
+# DHCP
+pass udp any 67 -> any 68 (sid:9000021;)
+pass udp any 68 -> any 67 (sid:9000022;)
